@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abu Hanif (Sadi) | Portfolio</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Hind Siliguri', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #0f0f11;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 10%;
+            background-color: rgba(15, 15, 17, 0.95);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #222;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #00d2ff;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            color: #ccc;
+            text-decoration: none;
+            font-size: 16px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #00d2ff;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            background: linear-gradient(180deg, #0f0f11 0%, #1a1a24 100%);
+        }
+
+        .hero h1 {
+            font-size: 50px;
+            margin-bottom: 10px;
+        }
+
+        .hero h2 {
+            font-size: 24px;
+            color: #00d2ff;
+            margin-bottom: 20px;
+            font-weight: 400;
+        }
+
+        .hero p {
+            max-width: 600px;
+            color: #aaa;
+            margin-bottom: 30px;
+            font-size: 18px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            background-color: #00d2ff;
+            color: #0f0f11;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 5px;
+            transition: transform 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            background-color: #00b8e6;
+        }
+
+        /* Section Global */
+        section {
+            padding: 80px 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 50px;
+            color: #fff;
+        }
+
+        .section-title span {
+            color: #00d2ff;
+        }
+
+        /* About & Skills */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .experience-box, .skills-box {
+            background-color: #1a1a24;
+            padding: 30px;
+            border-radius: 10px;
+            border: 1px solid #2a2a35;
+        }
+
+        .experience-box h3, .skills-box h3 {
+            margin-bottom: 20px;
+            color: #00d2ff;
+            font-size: 22px;
+        }
+
+        .experience-box ul {
+            list-style-position: inside;
+            color: #ccc;
+        }
+
+        .experience-box ul li {
+            margin-bottom: 10px;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tag {
+            background-color: #2a2a35;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            color: #fff;
+        }
+
+        /* Portfolio Section */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .video-card {
+            background-color: #1a1a24;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+            border: 1px solid #2a2a35;
+        }
+
+        .video-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .video-placeholder {
+            width: 100%;
+            height: 200px;
+            background-color: #222;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #555;
+            font-size: 40px;
+            /* Placeholder without any images, ensuring strict professional focus */
+        }
+
+        .video-info {
+            padding: 20px;
+        }
+
+        .video-info h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .video-info p {
+            color: #888;
+            font-size: 14px;
+        }
+
+        /* Contact Section */
+        .contact-info {
+            text-align: center;
+            background-color: #1a1a24;
+            padding: 50px;
+            border-radius: 10px;
+            border: 1px solid #2a2a35;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-info p {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: #ccc;
+        }
+
+        .contact-info strong {
+            color: #fff;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #0a0a0c;
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media(max-width: 768px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 36px;
+            }
+            .nav-links {
+                display: none; /* Can add hamburger menu later */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">SADI.</a>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section id="home" class="hero">
+        <h1>আবু হানিফ (সাদি)</h1>
+        <h2>Professional Video Editor & Videographer</h2>
+        <p>ভিডিও এডিটিং, সিনেমাটোগ্রাফি এবং মোশন গ্রাফিক্সের মাধ্যমে আপনার আইডিয়াকে বাস্তবে রূপ দিতে আমি প্রস্তুত।</p>
+        <a href="#portfolio" class="btn">আমার কাজ দেখুন</a>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title">আমার <span>সম্পর্কে</span></h2>
+        <div class="about-grid">
+            <div class="experience-box">
+                <h3>কাজের অভিজ্ঞতা</h3>
+                <ul>
+                    <li><strong>Director Ibrahim Ahmad</strong> এর সাথে প্রজেক্ট।</li>
+                    <li><strong>Hamdan Records Studio</strong> - ভিডিও এডিটিং ও প্রোডাকশন।</li>
+                    <li><strong>Dream Tune Studio</strong> - প্রফেশনাল এডিটিং।</li>
+                    <li><strong>Al-Hiba</strong> - ভিডিওগ্রাফি ও এডিটিং।</li>
+                </ul>
+            </div>
+            <div class="skills-box">
+                <h3>সফটওয়্যার দক্ষতা</h3>
+                <div class="skill-tags">
+                    <span class="tag">Adobe Premiere Pro</span>
+                    <span class="tag">Adobe After Effects</span>
+                    <span class="tag">DaVinci Resolve</span>
+                    <span class="tag">Motion Graphics</span>
+                    <span class="tag">Color Grading</span>
+                    <span class="tag">Product Videography</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio">
+        <h2 class="section-title">আমার <span>পোর্টফোলিও</span></h2>
+        <div class="portfolio-grid">
+            <div class="video-card">
+                <div class="video-placeholder">▶</div>
+                <div class="video-info">
+                    <h3>প্রোডাক্ট ভিডিওগ্রাফি</h3>
+                    <p>কমার্শিয়াল প্রজেক্টের জন্য ডায়নামিক প্রোডাক্ট ভিডিও এবং কালার গ্রেডিং।</p>
+                </div>
+            </div>
+            <div class="video-card">
+                <div class="video-placeholder">▶</div>
+                <div class="video-info">
+                    <h3>মোশন গ্রাফিক্স</h3>
+                    <p>আফটার ইফেক্টস ব্যবহার করে প্রফেশনাল টাইটেল এনিমেশন এবং ভিজ্যুয়াল ইফেক্টস।</p>
+                </div>
+            </div>
+            <div class="video-card">
+                <div class="video-placeholder">▶</div>
+                <div class="video-info">
+                    <h3>স্টুডিও প্রোডাকশন</h3>
+                    <p>রেকর্ডিং স্টুডিওর প্রফেশনাল মাল্টি-ক্যাম এডিটিং প্রজেক্ট।</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title">যোগাযোগ <span>করুন</span></h2>
+        <div class="contact-info">
+            <p>যেকোনো প্রজেক্ট বা কাজের ব্যাপারে আলোচনা করতে সরাসরি আমার সাথে যোগাযোগ করতে পারেন:</p>
+            <br>
+            <p><strong>Phone / WhatsApp:</strong> +8801883201685</p>
+            <p><strong>Email:</strong> abuhanifsadi720@gmail.com</p>
+            <br>
+            <a href="mailto:abuhanifsadi720@gmail.com" class="btn">ইমেইল পাঠান</a>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2026 Abu Hanif (Sadi). All Rights Reserved.
+    </footer>
+
+</body>
+</html>
